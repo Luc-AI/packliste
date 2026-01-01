@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,25 +7,30 @@
     <script src="script.js" defer></script>
     <title>Packliste</title>
 </head>
-<body class="app">
-    <h1>Packliste</h1>
-    <div>
-        <div class="input-row">
-            <form id="add-form">
-                <label for="item-input">New item</label>
-                <input
-                    type="text"
-                    id="item-input"
-                    placeholder="Tshirt">
-                <br>
-                <button type="submit" id="submit">Add item</button>
+<body>
+    <main class="app">
+        <header class="header">
+            <div>
+                <h1 class="title">Packliste</h1>
+                <p class="subtitle">Deine Packliste hilft dir für deine nächste Reise nichts zu vergessen.</p>
+            </div>
+            
+            <button type="button" class="btn btn--ghost" id="resetBtn">Reset list</button>
+        </header>
+
+        <section class="card">
+            <form class="composer" id="add-form">
+                <label for="item-input"></label>
+                    <input
+                        class="input"
+                        type="text"
+                        id="item-input"
+                        placeholder="Neues Item hinzufügen..."
+                    />
+                <button type="submit" class="btn btn--primary" id="submit">Add item</button>  
             </form>
-
-            <button type="button" id="reset">Reset list</button>
-
-        </div>
-        
-        <ul id="list"></ul>
-    </div>
+        </section>
+        <ul class="list" id="list"></ul>
+    </main>
 </body>
 </html>

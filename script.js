@@ -5,10 +5,47 @@ const resetButton = document.getElementById("reset");
 const listEl = document.getElementById("list");
 
 // Application state (Single Source of Truth)
-const state = {
+let state = {
     itemsById: {},
     order: []
 };
+
+// DEV mode
+const DEV_MODE = true;
+
+const DEV_ITEMS = [
+  { id: "dev-1", text: "T-Shirt", done: false },
+  { id: "dev-2", text: "Ladegerät", done: true }
+];
+
+if (DEV_MODE && state.length === 0) {
+  state = DEV_ITEMS;
+  render();
+}
+
+function loadInitialState() {
+  const saved = localStorage.getItem("packlist");
+
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    state.itemsById = parsed.itemsById;
+    state.order = parsed.order;
+    return;
+  }
+
+  if (DEV_MODE) {
+    DEV_ITEMS.forEach(item => {
+      state.itemsById[item.id] = {
+        text: item.text,
+        done: item.done
+      };
+      state.order.push(item.id);
+    });
+  }
+}
+
+console.log("DEV_MODE:", DEV_MODE);
+console.log("STATE beim Laden:", state);
 
 function generateId() {
     return Date.now().toString();
@@ -179,8 +216,8 @@ function render() {
         // Assemble
         li.appendChild(checkbox);
         li.appendChild(span);
-        li.appendChild(delBtn);
         li.appendChild(editBtn);
+        li.appendChild(delBtn);
 
         listEl.appendChild(li);
     }
@@ -191,6 +228,7 @@ function render() {
 // App entry
 function initApp() {
   console.log("init");
+  loadInitialState();
   render();
   wireGlobalEvents();
 }
